@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I'm Sorry — I Love You</title>
+  <style>
+    :root{
+      --bg1: #fff0f6;
+      --bg2: #fff7f0;
+      --accent: #ff5277;
+      --accent-dark: #c33e5a;
+      --card: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.65);
+      --text: #2b2b2b;
+      --muted: #7b6f77;
+      --shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    /* page */
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* main card */
+    .card{
+      width:100%;
+      max-width:820px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      border-radius:20px;
+      box-shadow: var(--shadow);
+      padding:36px;
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(255,82,119,0.08);
+    }
+
+    /* subtle decorative hearts floating */
+    .floating {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .floating .heart{
+      position:absolute;
+      width:28px;
+      height:28px;
+      transform: rotate(-45deg) scale(0.9);
+      top:calc(50%);
+      left:calc(50%);
+      opacity:0.9;
+      animation: floatUp linear infinite;
+    }
+    .heart::before,
+    .heart::after{
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      top: 0;
+      left: 0;
+    }
+    .heart::before{ left: 14px; }
+    .heart::after{ top: -14px; }
+    @keyframes floatUp {
+      0% { transform: translateY(30vh) scale(0.7) rotate(-45deg); opacity:0; }
+      10% { opacity:0.9; }
+      100% { transform: translateY(-60vh) scale(1.1) rotate(-45deg); opacity:0; }
+    }
+
+    /* header */
+    .title {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:12px;
+    }
+    .title .logo {
+      width:68px;
+      height:68px;
+      background: radial-gradient(circle at 35% 25%, rgba(255,82,119,0.28), transparent 25%),
+                  linear-gradient(180deg, var(--accent), var(--accent-dark));
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:32px;
+      box-shadow: 0 6px 20px rgba(197,70,110,0.25);
+    }
+    h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:-0.2px;
+    }
+    p.lead{
+      margin:8px 0 22px 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    /* message area */
+    .message-area{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:22px;
+      align-items:start;
+    }
+    @media (max-width:880px){
+      .message-area{ grid-template-columns:1fr; }
+    }
+
+    .left {
+      background: var(--card);
+      padding:20px;
+      border-radius:12px;
+      min-height:220px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .typed {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size:20px;
+      line-height:1.5;
+      color: #3a2b2f;
+      min-height:120px;
+      white-space:pre-wrap;
+      overflow-wrap:break-word;
+    }
+
+    /* right column */
+    .right {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn {
+      appearance:none;
+      border:0;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      background: linear-gradient(180deg,var(--accent),var(--accent-dark));
+      color:white;
+      box-shadow: 0 8px 18px rgba(255,82,119,0.18);
+      transition: transform .12s ease, box-shadow .12s;
+      width:100%;
+    }
+    .btn:active{ transform: translateY(2px); }
+    .btn-soft {
+      background: linear-gradient(180deg, rgba(255,82,119,0.08), rgba(255,82,119,0.04));
+      color: var(--accent-dark);
+      border:1px solid rgba(255,82,119,0.08);
+      box-shadow:none;
+      font-weight:600;
+    }
+
+    /* big heart display */
+    .heart-display{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      height:150px;
+      position:relative;
+      pointer-events:none;
+    }
+    .big-heart{
+      width:110px;
+      height:110px;
+      transform: rotate(-45deg);
+      position:relative;
+      transition: transform .25s ease;
+    }
+    .big-heart::before,
+    .big-heart::after{
+      content:"";
+      position:absolute;
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      background:var(--accent);
+      top:0;
+      left:0;
+    }
+    .big-heart::before{ left:55px; }
+    .big-heart::after{ top:-55px; }
+    .big-heart.pulse{
+      animation: pulse 900ms ease-in-out 3;
+      transform: rotate(-45deg) scale(1.05);
+      filter: drop-shadow(0 12px 28px rgba(197,70,110,0.18));
+    }
+    @keyframes pulse{
+      0% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.18); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    /* tiny caption */
+    .caption { font-size:13px; color:var(--muted); text-align:center; }
+
+    /* typing cursor */
+    .cursor {
+      display:inline-block;
+      width:10px;
+      height:20px;
+      background:var(--accent);
+      margin-left:6px;
+      vertical-align:middle;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,50% { opacity:1 } 51%,100% { opacity:0 } }
+
+    /* confetti */
+    .confetti {
+      position:absolute;
+      left:0; right:0; top:0; bottom:0;
+      pointer-events:none;
+      overflow:visible;
+    }
+    .confetti span {
+      position:absolute;
+      width:10px;
+      height:14px;
+      opacity:0.95;
+      transform-origin:center;
+      border-radius:2px;
+      animation: confetti-fall linear forwards;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-10vh) rotate(0deg) scale(1); opacity:1; }
+      100% { transform: translateY(120vh) rotate(720deg) scale(0.9); opacity:0; }
+    }
+
+    /* footer small */
+    .foot {
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="A love note">
+    <div class="floating" aria-hidden="true">
+      <!-- hearts with varied positions & durations -->
+      <div class="heart" style="left:6%; animation-duration:12s; top:85%; transform: rotate(-45deg) scale(0.9);"></div>
+      <div class="heart" style="left:20%; animation-duration:9s; top:92%;"></div>
+      <div class="heart" style="left:36%; animation-duration:14s; top:90%;"></div>
+      <div class="heart" style="left:60%; animation-duration:11s; top:88%;"></div>
+      <div class="heart" style="left:78%; animation-duration:13s; top:96%;"></div>
+      <div class="heart" style="left:88%; animation-duration:10s; top:80%;"></div>
+    </div>
+
+    <div class="title">
+      <div class="logo" aria-hidden="true">♥</div>
+      <div>
+        <h1>For My Love — I'm Sorry</h1>
+        <p class="lead">I made something small to say what I can't stop feeling. Press the button when you're ready.</p>
+      </div>
+    </div>
+
+    <div class="message-area">
+      <div class="left" id="left">
+        <div class="typed" id="typed" aria-live="polite" aria-atomic="true">
+          <!-- typed message will appear here -->
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="heart-display" aria-hidden="true">
+          <div class="big-heart" id="bigHeart" title="heart"></div>
+        </div>
+
+        <button class="btn" id="revealBtn" aria-controls="typed" aria-expanded="false">Open my heart</button>
+        <button class="btn btn-soft" id="resetBtn" style="display:none">Reset</button>
+
+        <div class="caption">A little digital hug — made with all my love.</div>
+      </div>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <div class="foot">Tip: click <strong>Open my heart</strong> again to replay the message.</div>
+  </div>
+
+  <script>
+    // The message to display — change lines as you like
+    const lines = [
+      "My love,",
+      "",
+      "I'm sorry for the times I hurt you, for the moments I didn't listen, and for the words I didn't choose wisely.",
+      "I never want to cause you pain — your smile means the world to me.",
+      "",
+      "Please forgive me. I love you so much — more than words can say.",
+      "",
+      "Always yours,",
+      "— Your Husband 💖"
+    ];
+
+    const typedEl = document.getElementById('typed');
+    const btn = document.getElementById('revealBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const bigHeart = document.getElementById('bigHeart');
+    const confetti = document.getElementById('confetti');
+
+    let typingTimeouts = [];
+    let isTyping = false;
+
+    function typeMessage() {
+      // clear previous
+      clearTyping();
+
+      typedEl.textContent = "";
+      btn.setAttribute('aria-expanded','true');
+      isTyping = true;
+      bigHeart.classList.add('pulse'); // small pulse at start
+
+      // Show lines with a gentle typewriter effect
+      let totalDelay = 250; // initial pause
+      lines.forEach((line, idx) => {
+        const delayPerChar = 24; // speed
+        const lineDelay = Array.from(line).length * delayPerChar + 400;
+        const t = setTimeout(()=> {
+          // append line with typing effect
+          typeLine(line, typedEl, delayPerChar, idx === lines.length - 1);
+        }, totalDelay);
+        typingTimeouts.push(t);
+        totalDelay += lineDelay;
+      });
+
+      // schedule confetti near the end
+      const confettiDelay = totalDelay - 300;
+      typingTimeouts.push(setTimeout(()=> { launchConfetti(); }, confettiDelay));
+
+      // finish typing state
+      typingTimeouts.push(setTimeout(()=> {
+        isTyping = false;
+        resetBtn.style.display = 'inline-block';
+        // make the heart do a final larger pulse
+        bigHeart.classList.remove('pulse');
+        void bigHeart.offsetWidth;
+        bigHeart.classList.add('pulse');
+      }, totalDelay + 50));
+    }
+
+    function typeLine(textNode, targetEl, charDelay=30, isLast=false){
+      // simulate typing for a single line (append + newline)
+      const chars = Array.from(textNode);
+      let idx = 0;
+      const container = document.createElement('span');
+      targetEl.appendChild(container);
+
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      targetEl.appendChild(cursor);
+
+      const interval = setInterval(()=> {
+        if(idx < chars.length){
+          container.textContent += chars[idx++];
+          // scroll into view if needed
+          targetEl.scrollTop = targetEl.scrollHeight;
+        } else {
+          clearInterval(interval);
+          targetEl.removeChild(cursor);
+          targetEl.appendChild(document.createElement('br'));
+        }
+      }, charDelay);
+
+      typingTimeouts.push(interval);
+    }
+
+    function clearTyping(){
+      typingTimeouts.forEach(t => clearTimeout(t));
+      typingTimeouts = [];
+      isTyping = false;
+      typedEl.textContent = '';
+      confetti.innerHTML = '';
+      btn.setAttribute('aria-expanded','false');
+      resetBtn.style.display = 'none';
+      bigHeart.classList.remove('pulse');
+    }
+
+    function launchConfetti(){
+      // generate a bunch of confetti pieces with random properties
+      confetti.innerHTML = '';
+      const colors = ["#ff4d79","#ffb3c6","#ffd9e6","#ff8fb2","#ffd166"];
+      const count = 32;
+      for(let i=0;i<count;i++){
+        const el = document.createElement('span');
+        const left = Math.random()*100;
+        const delay = Math.random()*0.8;
+        const duration = 2 + Math.random()*2.2;
+        el.style.left = left + "%";
+        el.style.top = ( -5 - Math.random()*10 ) + "vh";
+        el.style.background = colors[i % colors.length];
+        el.style.transform = "rotate(" + Math.random()*360 + "deg)";
+        el.style.opacity = 0.95;
+        el.style.width = (6 + Math.random()*10)+"px";
+        el.style.height = (8 + Math.random()*12)+"px";
+        el.style.borderRadius = (Math.random()>0.6? "2px" : "50%"); // variety
+        el.style.animationDuration = duration + "s";
+        el.style.animationDelay = delay + "s";
+        confetti.appendChild(el);
+
+        // remove after done
+        setTimeout(()=> { if(el.parentNode) el.parentNode.removeChild(el); }, (delay+duration)*1000 + 500);
+      }
+    }
+
+    // Accessible keyboard: Enter triggers the reveal
+    btn.addEventListener('click', () => {
+      if(isTyping) return; // ignore
+      typeMessage();
+    });
+    btn.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      clearTyping();
+    });
+
+    // Little initial nudge: heart gently moves every few seconds
+    setInterval(()=> {
+      bigHeart.classList.add('pulse');
+      setTimeout(()=> bigHeart.classList.remove('pulse'), 900);
+    }, 3800);
+
+    // allow replay by clicking the big heart too (for fun)
+    bigHeart.addEventListener('click', () => {
+      if(isTyping) return;
+      // replay short
+      typeMessage();
+    });
+
+    // Add focus styles for keyboard users
+    document.addEventListener('keydown', (e)=> {
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
